@@ -34,7 +34,7 @@ jobs:
           docker run -d --rm --name sparkplug-ci-broker -p 1883:1883 eclipse-mosquitto:2 \
             sh -c 'printf "listener 1883\nallow_anonymous true\n" > /m.conf && mosquitto -c /m.conf'
           for _ in $(seq 1 30); do
-            if (echo > /dev/tcp/127.0.0.1/1883) 2>/dev/null; then
+            if docker logs sparkplug-ci-broker 2>&1 | grep -q ' running'; then
               echo "the broker accepts connections"
               exit 0
             fi
